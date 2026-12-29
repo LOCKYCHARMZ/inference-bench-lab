@@ -63,7 +63,7 @@ For a live endpoint on a different machine, the request's prompt is sent to that
 
 ## Data contribution
 
-The repository begins with no live benchmark records. See [CONTRIBUTING.md](CONTRIBUTING.md) for the reproducibility checklist. Once real runs are available, contributions can establish a shared cross-hardware dataset. Demo output is not accepted as evidence.
+The first live benchmark is available in [Experiment 001](results/2026-12-29T19-21-21.828Z_59544621/experiment.md): Qwen 2.5 7B (Q4_K_M) on an RTX 3080 Ti using Ollama 0.40.26. It includes 15 measured trials and their reproducibility metadata. See [CONTRIBUTING.md](CONTRIBUTING.md) for the reproducibility checklist. Contributions can establish a shared cross-hardware dataset. Demo output is not accepted as evidence.
 
 ## Roadmap
 
