@@ -2,6 +2,10 @@
 
 A small, open-source starter kit for measuring local large language model inference, recording repeatable experiments and building a community dataset. The first adapter targets Ollama's streaming generation API. No API keys, packages or external services are required for the offline demo.
 
+**Public preview v0.3.0** · [Live datasets](results/README.md) · [Comparison report](comparisons/experiment-001-vs-002/comparison.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+The two initial experiments include **30 real measured requests**. The smaller Qwen 2.5 1.5B model delivered 389.60 weighted generation tokens/s compared with 144.89 for Qwen 2.5 7B on the same RTX 3080 Ti setup (2.69×), but generated shorter summaries. No response-quality scoring has been performed.
+
 ## What it measures
 
 | Metric | Meaning |
@@ -21,6 +25,8 @@ The tool runs three original, synthetic prompts inspired by support, product ope
 Requires Node.js 20 or newer. No install command is needed for dependencies.
 
 ```sh
+git clone https://github.com/LOCKYCHARMZ/inference-bench-lab.git
+cd inference-bench-lab
 node --test
 node bench.mjs --demo
 ```
@@ -77,12 +83,34 @@ The tool creates `comparison.md`, `comparison.json`, and a standalone `compariso
 
 See the [published comparison of experiments 001 and 002](comparisons/experiment-001-vs-002/comparison.md) for the measured 2.69× weighted generation speedup in the smaller model, with methodological caveats. The smaller model also produced substantially fewer summary tokens. This comparison does not measure response quality.
 
+## Public dashboard (v0.3)
+
+The [static dashboard](docs/index.html) is generated from the reviewed experiment list in `dashboard-runs.json`. Open `docs/index.html` locally in a browser, or publish the `docs/` folder from `main` through GitHub Pages. No application server, account, API key, or frontend package is needed to view the dashboard. Once the repository's Pages deployment is enabled, the public address is `https://lockycharmz.github.io/inference-bench-lab/`.
+
+Only reviewed, live experiment paths explicitly listed in the manifest are included. To refresh the dashboard after approving a new dataset, add its directory to the manifest, then run:
+
+```sh
+node build-dashboard.mjs
+node build-dashboard.mjs --check
+node --test
+```
+
+Commit the refreshed HTML with the manifest and approved dataset. The dashboard freshness check also runs in CI. Its featured comparison intentionally uses the first two curated runs.
+
+## Troubleshooting
+
+- `node` not recognized: install Node.js LTS and restart your terminal. No `npm install` is needed.
+- `ollama` not recognized: install Ollama and restart your terminal. Ensure it is running before executing a live test.
+- Live requests fail: confirm the model tag with `ollama list`; inspect the Ollama service and try an interactive `ollama run`. The benchmark retains failures without exposing raw response text.
+- `node --test` finds no tests: verify your terminal is inside the project directory.
+- Want to confirm offload? Run `ollama ps` immediately after a benchmark and note its processor column; this is a post-run observation, not continuous telemetry.
+
 ## Roadmap
 
 - **v0.1:** Ollama stream timing, CSV/JSON, offline fixture and automated tests.
 - **v0.2:** Compare two live configurations with Markdown, JSON and standalone HTML charts and tables (implemented).
-- **v0.3:** Add an OpenAI-compatible inference-server adapter and concurrent-load experiments.
-- **v0.4:** Add quality evaluations for synthetic tasks; track performance/quality trade-offs.
+- **v0.3:** Public preview dashboard, contributions and release documentation (implemented).
+- **Next:** More quantization and hardware experiments, an OpenAI-compatible inference-server adapter, concurrent-load experiments, and quality evaluations for synthetic tasks.
 
 ## References
 

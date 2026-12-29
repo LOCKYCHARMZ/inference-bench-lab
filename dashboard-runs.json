@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/LOCKYCHARMZ/inference-bench-lab",
+  "version": "0.3.0",
+  "runs": [
+    { "experiment": "001", "directory": "results/2026-12-29T19-21-21.828Z_59544621" },
+    { "experiment": "002", "directory": "results/2026-12-29T19-28-40.205Z_d595cbd5" }
+  ]
+}
