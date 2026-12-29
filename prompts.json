@@ -1,0 +1,17 @@
+[
+  {
+    "id": "classification-v1",
+    "task": "classification",
+    "text": "Classify this synthetic support ticket as billing, technical, or account. Reply with only the category: My game starts normally, but the stream disconnects when I switch Wi-Fi networks."
+  },
+  {
+    "id": "summary-v1",
+    "task": "summarization",
+    "text": "Summarize the following fictional launch report in three concise bullets. The studio submitted 40 titles. Twenty-eight passed all checks. Eight are awaiting publisher review. Four failed certification. The release team has two weeks before launch and must prioritize failed certification items."
+  },
+  {
+    "id": "planning-v1",
+    "task": "planning",
+    "text": "Create a five-step plan for a fictional game streaming platform to reduce the average time required to certify a new game. Each step should include an action and a measurable outcome. Use no more than 120 words."
+  }
+]
