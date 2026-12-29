@@ -1,0 +1,2 @@
+# Keep the default prompt set's raw-byte SHA-256 stable across Windows and Unix.
+prompts.json text eol=lf
