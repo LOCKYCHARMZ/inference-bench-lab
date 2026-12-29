@@ -1,0 +1,37 @@
+name: Benchmark contribution
+description: Describe a reproducible live inference experiment or propose a comparison
+title: "Benchmark: "
+body:
+  - type: markdown
+    attributes:
+      value: "Keep generated text, personal identifiers, credentials, and private prompts out of public submissions. Submit only live results you have permission to share. For dataset files, follow CONTRIBUTING.md and open a pull request."
+  - type: input
+    id: model
+    attributes:
+      label: Model, exact tag or digest, quantization
+      placeholder: "e.g. qwen2.5:7b, digest, Q4_K_M"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Hardware and inference engine version
+      placeholder: "GPU/VRAM, CPU/RAM, operating system, driver, engine"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Experiment question, configuration, or observations
+      description: Include relevant warm-up, caching and prompt-set details; state limitations and any failures.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Data review
+      options:
+        - label: I have not included private data or credentials.
+          required: true
+        - label: If reporting measurements, I have identified whether the run was live or simulated.
+          required: true
