@@ -63,12 +63,24 @@ For a live endpoint on a different machine, the request's prompt is sent to that
 
 ## Data contribution
 
-The first live benchmark is available in [Experiment 001](results/2026-12-29T19-21-21.828Z_59544621/experiment.md): Qwen 2.5 7B (Q4_K_M) on an RTX 3080 Ti using Ollama 0.40.26. It includes 15 measured trials and their reproducibility metadata. See [CONTRIBUTING.md](CONTRIBUTING.md) for the reproducibility checklist. Contributions can establish a shared cross-hardware dataset. Demo output is not accepted as evidence.
+Two live benchmarks are available: [Experiment 001: Qwen 2.5 7B](results/2026-12-29T19-21-21.828Z_59544621/experiment.md) and [Experiment 002: Qwen 2.5 1.5B](results/2026-12-29T19-28-40.205Z_d595cbd5/experiment.md). Both use Q4_K_M on an RTX 3080 Ti with Ollama 0.40.26 and include 15 measured trials each. See [CONTRIBUTING.md](CONTRIBUTING.md) for the reproducibility checklist. Contributions can establish a shared cross-hardware dataset. Demo output is not accepted as evidence.
+
+## Compare experiments (v0.2)
+
+Compare any two live run directories that share the same prompt-set hash:
+
+```sh
+node compare.mjs results/2026-12-29T19-21-21.828Z_59544621 results/2026-12-29T19-28-40.205Z_d595cbd5 --out comparisons/latest
+```
+
+The tool creates `comparison.md`, `comparison.json`, and a standalone `comparison.html` dashboard. Open the HTML file locally in a browser; it requires no server, libraries, or network. The default comparison output directory is ignored by Git until explicitly reviewed and shared. The comparison tool checks run identity, trial counts, matching prompt sets, and live provenance, rejects demo records, and flags different experimental settings and output lengths. Weighted generation rate is total output tokens divided by summed generation duration across trials with telemetry (using the rounded durations in the source CSV).
+
+See the [published comparison of experiments 001 and 002](comparisons/experiment-001-vs-002/comparison.md) for the measured 2.69× weighted generation speedup in the smaller model, with methodological caveats. The smaller model also produced substantially fewer summary tokens. This comparison does not measure response quality.
 
 ## Roadmap
 
 - **v0.1:** Ollama stream timing, CSV/JSON, offline fixture and automated tests.
-- **v0.2:** Compare two model or quantization configurations with a summary chart.
+- **v0.2:** Compare two live configurations with Markdown, JSON and standalone HTML charts and tables (implemented).
 - **v0.3:** Add an OpenAI-compatible inference-server adapter and concurrent-load experiments.
 - **v0.4:** Add quality evaluations for synthetic tasks; track performance/quality trade-offs.
 
