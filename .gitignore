@@ -1,5 +1,6 @@
 node_modules/
 demo-results/
+comparisons/latest/
 *.log
 .env
 .env.*

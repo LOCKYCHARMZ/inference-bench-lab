@@ -1,13 +1,14 @@
 {
   "name": "inference-bench-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A reproducible local LLM inference benchmarking starter kit",
   "scripts": {
     "test": "node --test",
     "demo": "node bench.mjs --demo",
-    "bench": "node bench.mjs"
+    "bench": "node bench.mjs",
+    "compare": "node compare.mjs"
   },
   "engines": { "node": ">=20" },
   "license": "MIT"

@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "baseline": {
+    "configuration": {
+      "run_id": "59544621-973c-4d6d-8e8a-7ff84a36085f",
+      "model": "qwen2.5:7b",
+      "model_revision": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "engine": "ollama",
+      "engine_version": "0.40.26",
+      "quantization": "Q4_K_M",
+      "hardware": "RTX 3080 Ti 12GB VRAM, 32GB RAM, AMD Ryzen 9 5900X 12-Core Processor            ",
+      "notes": "Windows WDDM, NVIDIA driver 610.88, serial inference, normal desktop workload",
+      "settings": {
+        "runs": 5,
+        "warmup": 1,
+        "warmup_status": [
+          "ok"
+        ],
+        "max_tokens": 128,
+        "context": 4096,
+        "temperature": 0,
+        "seed": 42,
+        "keep_alive": "10m",
+        "timeout_ms": 300000,
+        "concurrency": 1
+      },
+      "prompt_set_sha256": "3b203abdeb62bc2948e33958d92d81ecd352cf7b5bce6fa6df73feee8c13d8ec"
+    },
+    "metrics": {
+      "attempted": 15,
+      "successful": 15,
+      "failed": 0,
+      "telemetry_trials": 15,
+      "generation_tokens": 940,
+      "generation_ms": 6487.817,
+      "weighted_tokens_per_sec": 144.887,
+      "median_wall_ms": 434.292,
+      "median_first_response_ms": 28.195,
+      "median_output_tokens": 58,
+      "length_capped": 5
+    }
+  },
+  "challenger": {
+    "configuration": {
+      "run_id": "d595cbd5-2e44-47fa-b972-2703c0cf7dff",
+      "model": "qwen2.5:1.5b",
+      "model_revision": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "engine": "ollama",
+      "engine_version": "0.40.26",
+      "quantization": "Q4_K_M",
+      "hardware": "RTX 3080 Ti 12GB VRAM, 32GB RAM, AMD Ryzen 9 5900X 12-Core Processor            ",
+      "notes": "Windows WDDM, NVIDIA driver 610.88, serial inference, normal desktop workload",
+      "settings": {
+        "runs": 5,
+        "warmup": 1,
+        "warmup_status": [
+          "ok"
+        ],
+        "max_tokens": 128,
+        "context": 4096,
+        "temperature": 0,
+        "seed": 42,
+        "keep_alive": "10m",
+        "timeout_ms": 300000,
+        "concurrency": 1
+      },
+      "prompt_set_sha256": "3b203abdeb62bc2948e33958d92d81ecd352cf7b5bce6fa6df73feee8c13d8ec"
+    },
+    "metrics": {
+      "attempted": 15,
+      "successful": 15,
+      "failed": 0,
+      "telemetry_trials": 15,
+      "generation_tokens": 790,
+      "generation_ms": 2027.699,
+      "weighted_tokens_per_sec": 389.604,
+      "median_wall_ms": 89.569,
+      "median_first_response_ms": 19.556,
+      "median_output_tokens": 28,
+      "length_capped": 5
+    }
+  },
+  "deltas": {
+    "weighted_generation_speedup": 2.689,
+    "median_wall_reduction_pct": 79.376,
+    "median_response_reduction_pct": 30.64
+  },
+  "workloads": [
+    {
+      "prompt_id": "classification-v1",
+      "baseline": {
+        "attempted": 5,
+        "successful": 5,
+        "failed": 0,
+        "telemetry_trials": 5,
+        "generation_tokens": 10,
+        "generation_ms": 37.759,
+        "weighted_tokens_per_sec": 264.838,
+        "median_wall_ms": 36.288,
+        "median_first_response_ms": 27.238,
+        "median_output_tokens": 2,
+        "length_capped": 0
+      },
+      "challenger": {
+        "attempted": 5,
+        "successful": 5,
+        "failed": 0,
+        "telemetry_trials": 5,
+        "generation_tokens": 10,
+        "generation_ms": 16.354,
+        "weighted_tokens_per_sec": 611.471,
+        "median_wall_ms": 24.194,
+        "median_first_response_ms": 20.371,
+        "median_output_tokens": 2,
+        "length_capped": 0
+      },
+      "weighted_generation_speedup": 2.309
+    },
+    {
+      "prompt_id": "summary-v1",
+      "baseline": {
+        "attempted": 5,
+        "successful": 5,
+        "failed": 0,
+        "telemetry_trials": 5,
+        "generation_tokens": 290,
+        "generation_ms": 2009.71,
+        "weighted_tokens_per_sec": 144.299,
+        "median_wall_ms": 434.292,
+        "median_first_response_ms": 26.118,
+        "median_output_tokens": 58,
+        "length_capped": 0
+      },
+      "challenger": {
+        "attempted": 5,
+        "successful": 5,
+        "failed": 0,
+        "telemetry_trials": 5,
+        "generation_tokens": 140,
+        "generation_ms": 358.661,
+        "weighted_tokens_per_sec": 390.341,
+        "median_wall_ms": 89.569,
+        "median_first_response_ms": 16.908,
+        "median_output_tokens": 28,
+        "length_capped": 0
+      },
+      "weighted_generation_speedup": 2.705
+    },
+    {
+      "prompt_id": "planning-v1",
+      "baseline": {
+        "attempted": 5,
+        "successful": 5,
+        "failed": 0,
+        "telemetry_trials": 5,
+        "generation_tokens": 640,
+        "generation_ms": 4440.348,
+        "weighted_tokens_per_sec": 144.133,
+        "median_wall_ms": 924.575,
+        "median_first_response_ms": 34.638,
+        "median_output_tokens": 128,
+        "length_capped": 5
+      },
+      "challenger": {
+        "attempted": 5,
+        "successful": 5,
+        "failed": 0,
+        "telemetry_trials": 5,
+        "generation_tokens": 640,
+        "generation_ms": 1652.684,
+        "weighted_tokens_per_sec": 387.249,
+        "median_wall_ms": 349.533,
+        "median_first_response_ms": 17.728,
+        "median_output_tokens": 128,
+        "length_capped": 5
+      },
+      "weighted_generation_speedup": 2.687
+    }
+  ],
+  "warnings": [
+    "One or both runs hit the output cap. Successful requests do not guarantee complete or correct answers.",
+    "Output lengths differ for summary-v1; completion latency is not a like-for-like output-length comparison."
+  ],
+  "limitations": [
+    "Short generation intervals can inflate or destabilize per-request rates. The weighted rate pools tokens and elapsed generation duration from eligible trials.",
+    "Client response time is a streaming chunk timing proxy, not a token timestamp. Repeated prompts may use caches.",
+    "This comparison measures performance only, not correctness, quality, power, or concurrent throughput."
+  ]
+}
